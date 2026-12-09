@@ -5,6 +5,8 @@
 [![CI](https://github.com/PQBlocks/fips-boundary-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/PQBlocks/fips-boundary-validator/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![PyPI version](https://img.shields.io/pypi/v/pqblocks-fips-check.svg)](https://pypi.org/project/pqblocks-fips-check/)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/fips-check/)
 
 ---
 
@@ -33,6 +35,8 @@
 ```bash
 pip install pqblocks-fips-check
 ```
+
+Package & documentation: [PyPI (`pqblocks-fips-check`)](https://pypi.org/project/pqblocks-fips-check/) · [PQBlocks Docs](https://pqblocks.github.io/packages/fips-check/)
 
 ### System Dependencies
 
