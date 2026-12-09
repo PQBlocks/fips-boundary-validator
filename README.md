@@ -87,6 +87,46 @@ assert "ML-KEM-768" in cbom_json and "ML-DSA-65" in cbom_json
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    API["Public API (__init__.py)"] --> Hybrid["hybrid.py (hybrid_keygen, hybrid_encap, hybrid_decap)"]
+    API --> Sig["signature.py (sign, verify_sig)"]
+    API --> CBOM["cbom.py (generate_cbom -> SPDX-2.2 JSON)"]
+    API --> Core["core.py (PQCUnavailableError, validate_context <= 256B)"]
+
+    Hybrid -->|"ML-KEM-768 (1184B pk, 1088B ct)"| LibOQS["liboqs (oqs-python)"]
+    Hybrid -->|"X25519 (32B) + _xwing_combine (SHA3-256)"| Crypto["pyca/cryptography"]
+    Hybrid -->|"allow_classical_fallback=False"| Boundary["Boundary Guard (raises PQCUnavailableError)"]
+    Sig -->|"ML-DSA-65 (1952B pk, 3309B sig) + context"| LibOQS
+    CBOM -->|"NIST_OIDS + CNSA_GRADES"| SPDX["SPDX 2.2 Document (Grade 1 / Grade 2)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant App as "Application"
+    participant Hyb as "hybrid.py (Boundary Validator)"
+    participant OQS as "oqs.KeyEncapsulation (ML-KEM-768)"
+    participant X25519 as "cryptography (X25519 + SHA3-256)"
+
+    App->>Hyb: "hybrid_encap(recipient_pk [1216B], context, allow_classical_fallback=False)"
+    Hyb->>Hyb: "Validate len(context) <= 256 and len(recipient_pk) == 1216"
+    Hyb->>X25519: "Generate ephemeral X25519 keypair"
+    Hyb->>OQS: "encap_secret(mlkem_recipient_pk)"
+    alt "ML-KEM-768 unavailable and allow_classical_fallback=False"
+        OQS--xHyb: "Mechanism error"
+        Hyb-->>App: "Raise PQCUnavailableError (no silent downgrade)"
+    else "ML-KEM-768 succeeds"
+        OQS-->>Hyb: "mlkem_ct (1088B) + mlkem_ss (32B)"
+        Hyb->>X25519: "X25519 exchange -> x25519_ss (32B)"
+        Hyb->>Hyb: "_xwing_combine(mlkem_ss, x25519_ss, eph_pk, recip_pk, context)"
+        Hyb-->>App: "(ciphertext [1120B], hybrid_shared_secret [32B])"
+    end
+```
+
+---
+
 ## Performance Summary
 
 Measured on Linux x86_64 across 500 timed runs per operation:
