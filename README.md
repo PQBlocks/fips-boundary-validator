@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-fips-check.svg)](https://pypi.org/project/pqblocks-fips-check/)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/fips-check/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/fips-check/)
 
 ---
 
@@ -36,7 +36,7 @@
 pip install pqblocks-fips-check
 ```
 
-Package & documentation: [PyPI (`pqblocks-fips-check`)](https://pypi.org/project/pqblocks-fips-check/) · [PQBlocks Docs](https://pqblocks.github.io/packages/fips-check/)
+Package & documentation: [PyPI (`pqblocks-fips-check`)](https://pypi.org/project/pqblocks-fips-check/) · [PQBlocks Docs](https://docs.pqblocks.org/packages/fips-check/)
 
 ### System Dependencies
 
